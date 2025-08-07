@@ -87,3 +87,14 @@ for _ in tqdm(range(50)):
         out_one.append(r)
         # TV_AR_df.loc[0] = out_one
         TV_AR_df.loc[len(TV_AR_df)+1] = out_one
+MAE_PINN, MAE_GAM, MAE_OKS, MAE_trad = [], [], [], []
+for i in range(len(TV_AR_df)):
+    MAE_PINN.append(np.abs(TV_AR_df.iloc[i,0] - TV_AR_df.iloc[i,-3]))
+    MAE_GAM.append(np.abs(TV_AR_df.iloc[i,2] - TV_AR_df.iloc[i,-3]))
+    MAE_OKS.append(np.abs(TV_AR_df.iloc[i,4] - TV_AR_df.iloc[i,-3]))
+    MAE_trad.append(np.abs(TV_AR_df.iloc[i,6] - TV_AR_df.iloc[i,-3]))
+
+print(np.mean(MAE_PINN))
+print(np.mean(MAE_GAM))
+print(np.mean(MAE_OKS))
+print(np.mean(MAE_trad))

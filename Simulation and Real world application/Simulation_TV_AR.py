@@ -73,7 +73,8 @@ def one_res(lags_r, t, y_t, show_loss=True):
             np.array(trad_pred)[:pred_step].reshape(-1,),
             y_t[ind_1:ind_1+pred_step].reshape(-1,)]
 
-# Scenario 1 & 2
+# Scenario 1 & 2: sometimes the neural network might stop learning (due to the bad initial value and gradients vanishing), 
+# break the for loop, and run the simulation one by one.
 TV_AR_df = pd.DataFrame(columns=['PINN-H1','PINN-H2', 'GAM-H1','GAM-H2', 'OKS-H1','OKS-H2', 'AR-H1','AR-H2','True-H1','True-H2', 'r'])
 for _ in tqdm(range(50)):
     t = np.linspace(0,1,210)
@@ -97,4 +98,5 @@ for i in range(len(TV_AR_df)):
 print(np.mean(MAE_PINN))
 print(np.mean(MAE_GAM))
 print(np.mean(MAE_OKS))
+
 print(np.mean(MAE_trad))
